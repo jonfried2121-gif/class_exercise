@@ -1,0 +1,48 @@
+
+#exercise_1
+# class Person:
+#     def __init__(self,name,age,city):
+#         self.name = name
+#         self.age = age
+#         self.city = city
+#     def introduce(self):
+#         print(f"hello i am {self.name} my age is {self.age} and i live in {self.city}")
+#
+#     def have_birthday(self):
+#         self.age += 1
+#         print(f"happy birth day now i am {self.age} years old")
+#
+# a = Person("jonathan",23, "petach tiqva")
+# a.introduce()
+# b=Person("yael",23, "cyprus")
+# b.introduce()
+# c=Person("arak",19, "jerusalem")
+# c.introduce()
+# a.have_birthday()
+
+#exercise_2
+# class Mosad:
+#     def __init__(self, name, type, student_count, city):
+#         self.name = name
+#         self.type = type
+#         self.student_count = student_count
+#         self.city = city
+#
+#     def print_detail(self):
+#         print(f"the name is {self.name} and the school is {self.type} tha student count is {self.student_count} and it is in {self.city}")
+#
+#     def add_student(self,num):
+#         self.student_count += num
+#
+#     def remove_student(self,num):
+#         if self.student_count >=1:
+#             self.student_count -= num
+# sc=Mosad("horev", "school",80, "ramat gan")
+# sc.remove_student(20)
+# sc.print_detail()
+# aa=Mosad("hbar ilan", "university",600, "ramat gan")
+# aa.add_student(50)
+# aa.print_detail()
+
+#exersice 3
+
