@@ -6,11 +6,12 @@ class Person:
         self.age = age
         self.city = city
     def introduce(self):
-        print(f"hello i am {self.name} my age is {self.age} and i live in {self.city}")
+        print(f"hello i am {self.name} my age is {self.age} and i live in {self.city}", end=" ")
 
     def have_birthday(self):
         self.age += 1
         print(f"happy birth day now i am {self.age} years old")
+
 class Student(Person):
     def __init__(self, id, grade, name, age, city):
         super().__init__(name, age, city)
@@ -18,10 +19,14 @@ class Student(Person):
         self.grade = grade
     def study(self):
         print(f"{self.name} learns in {self.grade}")
+
     def introduce(self):
-        print(f"hello i am {self.name} my age is {self.age} and i live in {self.city} I am in {self.grade} grade")
+        super().introduce()
+        print(f" I am in {self.grade} grade")
+
     def advanced_grade(self):
         self.grade += 1
+
 class Teacher(Person):
     def __init__(self,name,age,city,subject,years_experience):
         super().__init__(name,age, city)
@@ -30,9 +35,23 @@ class Teacher(Person):
     def teach(self):
         print(f"{self.name} teaches {self.subject} for {self.years_experience} years")
     def introduce(self):
-        print(f"hello i am {self.name} my age is {self.age} and i live in {self.city} I taech {self.subject}")
+        super().introduce()
+        print(f" I teach {self.subject}")
     def gain_experience(self):
         self.years_experience += 1
+
+class Principal(Person):
+    def __init__(self,name,age,city,years_as_principal):
+        super().__init__(name,age,city,)
+        self.years_as_principal =years_as_principal
+    def manage(self):
+        print(f"{self.name} mange the place for {self.years_as_principal}")
+    def introduce(self):
+        super().introduce()
+        print(",I mange an institution")
+    def add_management_experinence(self):
+        self.years_as_principal += 1
+
 
 
 
