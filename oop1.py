@@ -1,24 +1,38 @@
 
 #exercise_1
-# class Person:
-#     def __init__(self,name,age,city):
-#         self.name = name
-#         self.age = age
-#         self.city = city
-#     def introduce(self):
-#         print(f"hello i am {self.name} my age is {self.age} and i live in {self.city}")
-#
-#     def have_birthday(self):
-#         self.age += 1
-#         print(f"happy birth day now i am {self.age} years old")
-#
-# a = Person("jonathan",23, "petach tiqva")
-# a.introduce()
-# b=Person("yael",23, "cyprus")
-# b.introduce()
-# c=Person("arak",19, "jerusalem")
-# c.introduce()
-# a.have_birthday()
+class Person:
+    def __init__(self,name,age,city):
+        self.name = name
+        self.age = age
+        self.city = city
+    def introduce(self):
+        print(f"hello i am {self.name} my age is {self.age} and i live in {self.city}")
+
+    def have_birthday(self):
+        self.age += 1
+        print(f"happy birth day now i am {self.age} years old")
+class Student(Person):
+    def __init__(self, id, grade, name, age, city):
+        super().__init__(name, age, city)
+        self.id = id
+        self.grade = grade
+    def study(self):
+        print(f"{self.name} learns in {self.grade}")
+    def introduce(self):
+        print(f"hello i am {self.name} my age is {self.age} and i live in {self.city} I am in {self.grade} grade")
+    def advanced_grade(self):
+        self.grade += 1
+
+
+
+
+a = Person("jonathan",23, "petach tiqva")
+a.introduce()
+b=Person("yael",23, "cyprus")
+b.introduce()
+c=Person("arak",19, "jerusalem")
+c.introduce()
+a.have_birthday()
 
 #exercise_2
 # class Mosad:
