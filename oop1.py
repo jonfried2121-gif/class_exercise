@@ -22,6 +22,13 @@ class Student(Person):
         print(f"hello i am {self.name} my age is {self.age} and i live in {self.city} I am in {self.grade} grade")
     def advanced_grade(self):
         self.grade += 1
+class Teacher(Person):
+    def __init__(self,name,age,city,subject,years_experience):
+        super().__init__(name,age, city)
+        self.subject =subject
+        self.years_experience=years_experience
+    def teach(self):
+        print(f"{self.name} teaches {self.subject} for {self.years_experience} years")
 
 
 
