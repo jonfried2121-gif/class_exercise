@@ -55,14 +55,15 @@ class Principal(Person):
 
 
 
-a = Person("jonathan",23, "petach tiqva")
-a.introduce()
-b=Person("yael",23, "cyprus")
-b.introduce()
-c=Person("arak",19, "jerusalem")
-c.introduce()
-a.have_birthday()
-
+# a = Person("jonathan",23, "petach tiqva")
+# a.introduce()
+# b=Person("yael",23, "cyprus")
+# b.introduce()
+# c=Person("arak",19, "jerusalem")
+# c.introduce()
+# a.have_birthday()
+d =Principal("hila",56,"ramle",8)
+d.introduce()
 #exercise_2
 # class Mosad:
 #     def __init__(self, name, type, student_count, city):
