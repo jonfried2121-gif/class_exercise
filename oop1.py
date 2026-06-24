@@ -29,7 +29,10 @@ class Teacher(Person):
         self.years_experience=years_experience
     def teach(self):
         print(f"{self.name} teaches {self.subject} for {self.years_experience} years")
-
+    def introduce(self):
+        print(f"hello i am {self.name} my age is {self.age} and i live in {self.city} I taech {self.subject}")
+    def gain_experience(self):
+        self.years_experience += 1
 
 
 
