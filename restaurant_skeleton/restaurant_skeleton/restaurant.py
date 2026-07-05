@@ -1,6 +1,10 @@
 # restaurant.py - מחלקת המסעדה הראשית
 
 from menu import Menu
+from restaurant_skeleton.restaurant_skeleton.menu import Menu
+from restaurant_skeleton.restaurant_skeleton.order import Order
+from restaurant_skeleton.restaurant_skeleton.order_item import OrderItem
+from restaurant_skeleton.restaurant_skeleton.table import Table
 from table import Table
 from order import Order
 from menu_item import MenuItem
@@ -32,26 +36,28 @@ class Restaurant:
         Args:
             name: שם המסעדה
         """
-        raise NotImplementedError("Implement this method")
-    
+        self._name = name
+        self._menu = Menu
+        self._tables =[]
+        self._active_orders =[]
+        self._closed_orders =[]
+        self._total_revenu = 0.0
+
     # --- Properties ---
     
     @property
     def name(self) -> str:
         """מחזיר את שם המסעדה"""
-        raise NotImplementedError("Implement this method")
-    
+        return self._name
     @property
-    def menu(self) -> Menu:
+    def menu(self) -> type[Menu]:
         """מחזיר את אובייקט התפריט"""
-        raise NotImplementedError("Implement this method")
-    
+        return self._menu
     # --- Table Management ---
     
     def add_table(self, table: Table):
         """הוספת שולחן למסעדה"""
-        raise NotImplementedError("Implement this method")
-    
+        self._tables.append(table)
     def get_table(self, number: int) -> Table:
         """
         שליפת שולחן לפי מספר.
@@ -59,20 +65,32 @@ class Restaurant:
         Returns:
             השולחן אם נמצא, None אחרת
         """
-        raise NotImplementedError("Implement this method")
-    
+        for table in self._tables:
+            if table.number == number:
+                return table
+        return None
+
     def get_all_tables(self) -> list:
         """מחזיר עותק של רשימת כל השולחנות"""
-        raise NotImplementedError("Implement this method")
-    
+        copy = self._tables
+        return copy
+
     def get_free_tables(self) -> list:
         """מחזיר רשימת שולחנות פנויים"""
-        raise NotImplementedError("Implement this method")
-    
+        is_free =[]
+        for table in self._tables:
+            if table.is_occupied == False:
+                is_free.append(table)
+        return is_free
+
     def get_occupied_tables(self) -> list:
         """מחזיר רשימת שולחנות תפוסים"""
-        raise NotImplementedError("Implement this method")
-    
+        is_not_free = []
+        for table in self._tables:
+            if table.is_occupied == True:
+                is_not_free.append(table)
+        return is_not_free
+
     # --- Order Management ---
     
     def open_order(self, table_number: int) -> Order:
@@ -94,12 +112,23 @@ class Restaurant:
         Raises:
             ValueError: אם השולחן לא קיים או תפוס
         """
-        raise NotImplementedError("Implement this method")
+
+
+        for t in self._tables:
+            if t.name == table_number and  not t.is_occupied:
+                t.occupy()
+                self._active_orders.append(t)
+                return Order(t)
+        raise ValueError(f"Table {table_number} is or occupied or dosent exist")
+
+
+
+
     
     def get_active_orders(self) -> list:
         """מחזיר עותק של רשימת הזמנות פעילות"""
-        raise NotImplementedError("Implement this method")
-    
+        copy = self._active_orders
+        return copy
     def get_order_by_table(self, table_number: int) -> Order:
         """
         מחזיר הזמנה פעילה לפי מספר שולחן.
@@ -107,8 +136,11 @@ class Restaurant:
         Returns:
             ההזמנה אם נמצאה, None אחרת
         """
-        raise NotImplementedError("Implement this method")
-    
+        for order in self._active_orders:
+            if order.table.number == table_number:
+                return Order(order)
+        return None
+
     def close_order(self, order: Order, tip_percent: float = None) -> float:
         """
         סגירת הזמנה וחישוב סכום לתשלום.
@@ -127,18 +159,23 @@ class Restaurant:
         Returns:
             הסכום הסופי לתשלום
         """
-        raise NotImplementedError("Implement this method")
-    
+        if order in self._active_orders:
+            summ = order.get_total(tip_percent)
+            order.close()
+            self._active_orders.remove(order)
+            self._closed_orders.append(order)
+            self._total_revenu += summ
+            return summ
+        raise ValueError ("Order not found in active orders")
+
     # --- Statistics (Bonus) ---
     
     def get_total_revenue(self) -> float:
         """מחזיר סה"כ הכנסות"""
-        raise NotImplementedError("Implement this method")
-    
+        return self._total_revenu
     def get_orders_count(self) -> int:
         """מחזיר כמות הזמנות שנסגרו"""
-        raise NotImplementedError("Implement this method")
-    
+        return len(self._closed_orders)
     def get_average_order_value(self) -> float:
         """
         מחזיר ממוצע סכום הזמנה.
@@ -146,8 +183,8 @@ class Restaurant:
         Returns:
             ממוצע, או 0.0 אם אין הזמנות
         """
-        raise NotImplementedError("Implement this method")
-    
+        avg = self.get_orders_count() / self._total_revenu
+        return avg
     def get_most_popular_item(self) -> tuple:
         """
         מחזיר את הפריט שהוזמן הכי הרבה.
@@ -160,8 +197,9 @@ class Restaurant:
         Returns:
             (item_name, count) או (None, 0) אם אין נתונים
         """
-        raise NotImplementedError("Implement this method")
-    
+
+
+
     def get_revenue_by_category(self) -> dict:
         """
         מחזיר הכנסות מחולקות לפי קטגוריה.

@@ -102,7 +102,7 @@ class MenuItem:
             מחרוזת מפורמטת, לדוגמה: "$32.00"
         """
 
-        return f"$,{price:.2f}"
+        return f"{price:.2f}.$"
 
     
     # --- Magic Methods ---

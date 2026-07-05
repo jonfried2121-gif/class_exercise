@@ -18,20 +18,20 @@ class Menu:
         דרישות:
         - לאתחל _items לרשימה ריקה
         """
-        raise NotImplementedError("Implement this method")
-    
+        self._items =[]
     # --- Properties ---
     
     @property
     def items(self) -> list:
+        copy = self._items
+        return copy
         """
         מחזיר עותק של רשימת הפריטים.
         
         דרישות:
         - להחזיר עותק (copy) ולא את הרשימה עצמה
         """
-        raise NotImplementedError("Implement this method")
-    
+
     # --- Methods ---
     
     def add_item(self, item: MenuItem) -> bool:
@@ -46,8 +46,12 @@ class Menu:
         Returns:
             True אם נוסף, False אם כבר קיים
         """
-        raise NotImplementedError("Implement this method")
-    
+        for i in range(len(self._items)):
+            if item.name == self._items[i].name:
+                return False
+        self._items.append(item)
+        return True
+
     def remove_item(self, name: str) -> bool:
         """
         הסרת פריט לפי שם.
@@ -55,8 +59,12 @@ class Menu:
         Returns:
             True אם נמצא והוסר, False אחרת
         """
-        raise NotImplementedError("Implement this method")
-    
+        for i in range(len(self._items)):
+            if name == self._items[i].name:
+                self._items.pop(i)
+                return True
+        return False
+
     def find_item(self, name: str) -> MenuItem:
         """
         חיפוש פריט לפי שם.
@@ -64,8 +72,11 @@ class Menu:
         Returns:
             הפריט אם נמצא, None אחרת
         """
-        raise NotImplementedError("Implement this method")
-    
+        for i in range(len(self._items)):
+            if name == self._items[i].name:
+                return self._items[i]
+        return None
+
     def update_price(self, name: str, new_price: float) -> bool:
         """
         עדכון מחיר פריט.
@@ -76,8 +87,12 @@ class Menu:
         Returns:
             True אם נמצא ועודכן, False אחרת
         """
-        raise NotImplementedError("Implement this method")
-    
+        for i in range(len(self._items)):
+            if name == self._items[i].name:
+                self._items[i].price = new_price
+                return True
+        return False
+
     def get_by_category(self, category: str) -> list:
         """
         מחזיר את כל הפריטים בקטגוריה מסוימת.
@@ -85,8 +100,12 @@ class Menu:
         Returns:
             רשימת פריטים שה-get_category שלהם שווה לקטגוריה
         """
-        raise NotImplementedError("Implement this method")
-    
+        same_category =[]
+        for item in self._items:
+            if item.get_category == category:
+                same_category.append(item)
+        return same_category
+
     def get_all_categories(self) -> list:
         """
         מחזיר רשימת כל הקטגוריות בתפריט.
@@ -94,8 +113,11 @@ class Menu:
         Returns:
             רשימה ללא כפילויות
         """
-        raise NotImplementedError("Implement this method")
-    
+        all_category = []
+        for item in self._items:
+            if item.get_category not in all_category:
+                all_category.append(item.get_category)
+        return all_category
     def get_items_in_price_range(self, min_price: float, max_price: float) -> list:
         """
         מחזיר פריטים בטווח מחירים.
@@ -103,13 +125,18 @@ class Menu:
         Returns:
             רשימת פריטים שהמחיר שלהם בין min_price ל-max_price (כולל)
         """
-        raise NotImplementedError("Implement this method")
-    
+        in_range = []
+        for item in self._items:
+            if min_price < item.price < max_price:
+                in_range.append(item)
+        return in_range
+
     # --- Class Methods ---
     
     @classmethod
     def from_file(cls, filename: str) -> 'Menu':
         """
+
         יצירת תפריט מקובץ טקסט.
         
         פורמט הקובץ (כל שורה):
@@ -126,30 +153,30 @@ class Menu:
         Returns:
             אובייקט Menu חדש
         """
-        raise NotImplementedError("Implement this method")
-    
+        pass
+
     # --- Magic Methods ---
     
     def __len__(self) -> int:
         """מחזיר כמות פריטים בתפריט"""
-        raise NotImplementedError("Implement this method")
-    
+        return len(self._items)
     def __contains__(self, name: str) -> bool:
         """
         בדיקה אם פריט קיים בתפריט לפי שם.
         
         שימוש: "Hummus" in menu
         """
-        raise NotImplementedError("Implement this method")
-    
+        for item in self._items:
+            if name == item.name:
+                return True
+        return False
     def __iter__(self):
         """
         אפשרות לעבור על הפריטים בלולאה.
         
         שימוש: for item in menu: ...
         """
-        raise NotImplementedError("Implement this method")
-    
+        return  iter(self._items)
     def __getitem__(self, name: str) -> MenuItem:
         """
         גישה לפריט לפי שם.
@@ -159,4 +186,7 @@ class Menu:
         דרישות:
         - אם לא נמצא, להעלות KeyError עם הודעה "Item 'name' not found in menu"
         """
-        raise NotImplementedError("Implement this method")
+        for item in self._items:
+            if item.name == name:
+                return item
+        raise KeyError(f"Item {name} not found")

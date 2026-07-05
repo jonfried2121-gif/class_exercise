@@ -53,8 +53,9 @@ class OrderItem:
         דרישות:
         - אם הכמות קטנה מ-1, להעלות ValueError עם הודעה "Quantity must be at least 1"
         """
-        if self.quantity <= 0:
-            raise NotImplementedError("Quantity must be at least 1")
+        if value <= 0:
+            raise ValueError("Quantity must be at least 1")
+        self._quantity = value
     
     @property
     def notes(self) -> str:
@@ -83,7 +84,7 @@ class OrderItem:
             return Appetizer.get_total_price(self._menu_item) * self._quantity
         elif isinstance(self._menu_item,Beverage):
             return Beverage.get_total_price(self._menu_item) * self._quantity
-        return MenuItem.price * self._quantity
+        return self._menu_item.price * self._quantity
 
 
 

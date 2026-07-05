@@ -147,8 +147,11 @@ class Order:
         Returns:
             סכום כל ה-subtotal של הפריטים
         """
-        raise NotImplementedError("Implement this method")
-    
+        summ = 0
+        for order in self._items:
+            summ += order.subtotal
+        return summ
+
     def get_total(self, tip_percent: float = None) -> float:
         """
         מחזיר סכום כולל עם טיפ.
@@ -163,61 +166,62 @@ class Order:
         Returns:
             סכום כולל טיפ
         """
-        raise NotImplementedError("Implement this method")
-    
+        if tip_percent is not None:
+            return (self.get_subtotal() * tip_percent /100) + self.get_subtotal()
+        return (self.get_subtotal() * Order.DEFAULT_TIP_PERCENT /100) + self.get_subtotal()
+
     def get_bill(self, tip_percent: float = None) -> str:
-        """
-        מחזיר חשבון מפורט כמחרוזת.
+
+        if tip_percent is not None:
+
         
-        דרישות:
-        - כותרת עם מספר הזמנה ושולחן
-        - רשימת כל הפריטים
-        - סכום ביניים (Subtotal)
-        - טיפ (Tip) - סכום ואחוז
-        - סכום סופי (Total)
-        
-        הפורמט:
-        ========================================
-        Bill - Order #X
-        Table: Y
-        Time: HH:MM:SS
-        ========================================
-        (items list)
-        ----------------------------------------
-        Subtotal: $XX.XX
-        Tip (X%): $XX.XX
-        ========================================
-        Total: $XX.XX
-        ========================================
-        
-        Returns:
-            חשבון מפורמט
-        """
-        raise NotImplementedError("Implement this method")
-    
+            return f''' bill
+            ========================================
+            Bill - {self._order_id}
+            Table: {self._table}
+            Time: {self._created_at}
+            ========================================
+            (items list)
+            {self._items}
+            ----------------------------------------
+            Subtotal: ${self.get_subtotal()}
+            Tip (X%): ${tip_percent}
+            ========================================
+            Total: ${self.get_total(tip_percent)}
+            ========================================'''
+        return f''' bill
+                   ========================================
+                   Bill - {self._order_id}
+                   Table: {self._table}
+                   Time: {self._created_at}
+                   ========================================
+                   (items list)
+                   {self._items}
+                   ----------------------------------------
+                   Subtotal: ${self.get_subtotal()}
+                   Tip (X%): ${Order.DEFAULT_TIP_PERCENT}
+                   ========================================
+                   Total: ${self.get_total()}
+                   ========================================'''
+
+
     def close(self):
-        """
-        סגירת ההזמנה.
-        
-        דרישות:
-        - לסמן את ההזמנה כסגורה
-        - לשחרר את השולחן (לקרוא ל-free)
-        """
-        raise NotImplementedError("Implement this method")
+        self._is_closed = True
+        self.table.free()
+
+
     
     # --- Class Methods ---
     
     @classmethod
     def get_total_orders(cls) -> int:
         """מחזיר כמה הזמנות נוצרו בסה"כ"""
-        raise NotImplementedError("Implement this method")
-    
+        return cls._order_counter
     # --- Magic Methods ---
     
     def __len__(self) -> int:
         """מחזיר כמות פריטים בהזמנה"""
-        raise NotImplementedError("Implement this method")
-    
+        return len(self._items)
     def __str__(self) -> str:
         """
         ייצוג מחרוזת.
@@ -225,4 +229,6 @@ class Order:
         Returns:
             "Order #X (Table Y) - Z items - Open/Closed"
         """
-        raise NotImplementedError("Implement this method")
+        if self._is_closed:
+            return f"{self._order_id} (table{self._table}) - {len(self._items)} - closed "
+        return f"{self._order_id} (table{self._table}) - {len(self._items)} - open "
